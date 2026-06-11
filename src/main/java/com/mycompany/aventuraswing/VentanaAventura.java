@@ -84,6 +84,7 @@ public class VentanaAventura extends javax.swing.JFrame {
         opcionBtn();
     }
 
+    //método de ataque. El jugador ataca primero, luego el enemigo
     public void atacar() {
         Enemigo enemigo = escenaActual.getEnemigo();
         int danioJugador = jugador.atacar();
@@ -120,6 +121,7 @@ public class VentanaAventura extends javax.swing.JFrame {
         actualizarEstados();
     }
 
+    //método que añade 2 puntos de vida
     public void curar() {
         jugador.sumarHP(2);
         String textHistoriaCurar = "\nTe curas 2 puntos y ahora tienes " + jugador.getVida();
@@ -127,6 +129,7 @@ public class VentanaAventura extends javax.swing.JFrame {
         actualizarEstados();
     }
 
+    //opciones para cambiar la visibilidad de los botones según la escena actual
     public void opcionBtn() {
         if (escenaActual == entradaDeLaCueva) {
             jButtonAtacar.setEnabled(false);
@@ -180,6 +183,7 @@ public class VentanaAventura extends javax.swing.JFrame {
         }
     }
 
+    //el método reemplaza los campos de información con bloques vacíos
     public void limpiarTodo() {
         jLabelArma.setText("");
         jLabelEnemigo.setText("");
@@ -192,6 +196,7 @@ public class VentanaAventura extends javax.swing.JFrame {
         jLabelVida.setText("");
     }
 
+    //método reemplaza las etiquetas con los datos actuales y cambia la imagen según la escena
     public void actualizarEstados() {
         limpiarTodo();
         jLabelNombre.setText(jugador.getNombre());
@@ -218,7 +223,7 @@ public class VentanaAventura extends javax.swing.JFrame {
             jLabelIconEnemigo.setIcon(new ImageIcon(getClass().getResource("/imagenes/icon_orc.png")));
         } else if (escenaActual == salaDelLago) {
             jLabelImagen.setIcon(new ImageIcon(getClass().getResource("/imagenes/lago.jpg")));
-            jLabelIconEnemigo.setText("");
+            jLabelIconEnemigo.setIcon(null);
         } else if (escenaActual == camaraFinal) {
             jLabelImagen.setIcon(new ImageIcon(getClass().getResource("/imagenes/camara_final.jpg")));
             jLabelIconEnemigo.setIcon(new ImageIcon(getClass().getResource("/imagenes/icon_jefe.png")));
@@ -241,6 +246,7 @@ public class VentanaAventura extends javax.swing.JFrame {
         actualizarEstados();
     }
 
+    //agrega una descripción de cada escena al texto de la historia
     public void anadirHistoria() {
         String textHistoria = "\n" + escenaActual.getDescripcion();
         jTextAreaHistoria.append(textHistoria);
@@ -278,6 +284,7 @@ public class VentanaAventura extends javax.swing.JFrame {
         actualizarEstados();
     }
 
+    //agrega el nombre del jugador, el número de enemigos eliminados y la vida actual al archivo.
     public void rancarEnFichero() {
         try (BufferedWriter bw = new BufferedWriter(new FileWriter("ranking.txt"))) {
             bw.write(jugador.getNombre() + ";" + numeroEnemigosDerrotados + ";" + jugador.getVida());
@@ -289,8 +296,8 @@ public class VentanaAventura extends javax.swing.JFrame {
         }
     }
 
+    //restablece la salud del jugador y de los enemigos a sus valores iniciales y cambia la escena a la inicial
     public void reiniciar() {
-        limpiarTodo();
         orco.setVida(75);
         jefe.setVida(80);
         goblin.setVida(75);
