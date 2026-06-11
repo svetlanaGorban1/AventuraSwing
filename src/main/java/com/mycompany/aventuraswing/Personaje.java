@@ -43,11 +43,6 @@ public abstract class Personaje {
         return vidaMaxima;
     }
 
-//    public boolean estaVivo() {
-//        boolean resultado = true;
-//        return resultado;
-//    }
-
     public abstract int atacar();
 
 }
